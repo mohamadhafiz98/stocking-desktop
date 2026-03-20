@@ -1,0 +1,22 @@
+# Build artifacts
+**/bin/
+**/obj/
+
+# IDE
+.vs/
+.vscode/
+
+# Local docs/notes
+.claude/
+
+# Local secrets/config
+**/appsettings.Development.json
+**/appsettings.Local.json
+.env
+.env.*
+
+# User secrets
+**/secrets.json
+
+# Publish artifacts
+**/artifacts/

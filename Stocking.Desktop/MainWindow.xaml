@@ -1,0 +1,51 @@
+<Window x:Class="Stocking.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Stocking.Desktop"
+        mc:Ignorable="d"
+        Title="Stocking – Admin Desktop" Height="700" Width="1100">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" LastChildFill="False" Margin="12" Background="{StaticResource BrushHeaderGradient}">
+            <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="White" Text="Stocking" VerticalAlignment="Center" Margin="10,8,10,8"/>
+            <TextBlock Margin="12,0,0,0"
+                       VerticalAlignment="Center"
+                       Foreground="#E2F2F3"
+                       Text="{Binding EnvironmentName}"/>
+        </DockPanel>
+
+        <!-- Main content swaps based on current ViewModel -->
+        <ContentControl Grid.Row="1"
+                        Content="{Binding CurrentViewModel}"/>
+
+        <Border Grid.Row="1"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,12,12,0"
+                Padding="12,8"
+                CornerRadius="6"
+                Background="{Binding NotificationBrush}"
+                Visibility="{Binding IsNotificationVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+            <TextBlock Foreground="White" FontWeight="SemiBold" Text="{Binding NotificationText}"/>
+        </Border>
+
+        <!-- Status bar -->
+        <StatusBar Grid.Row="2">
+            <StatusBarItem>
+                <TextBlock FontWeight="SemiBold"
+                           Foreground="{Binding ConnectionStatusBrush}"
+                           Text="{Binding ConnectionStatusText}"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem Content="{Binding EnvironmentName}"/>
+        </StatusBar>
+    </Grid>
+</Window>

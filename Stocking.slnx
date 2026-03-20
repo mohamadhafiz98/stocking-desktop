@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Stocking.Desktop/Stocking.Desktop.csproj" />
+  <Project Path="Stocking.Shared/Stocking.Shared.csproj" />
+</Solution>
